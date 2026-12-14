@@ -1,0 +1,495 @@
+-- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
+--
+-- Host: localhost    Database: credit_card_payment_db
+-- ------------------------------------------------------
+-- Server version	8.0.46
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `accounts_user`
+--
+
+DROP TABLE IF EXISTS `accounts_user`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `accounts_user` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `password` varchar(128) NOT NULL,
+  `last_login` datetime(6) DEFAULT NULL,
+  `is_superuser` tinyint(1) NOT NULL,
+  `username` varchar(150) NOT NULL,
+  `first_name` varchar(150) NOT NULL,
+  `last_name` varchar(150) NOT NULL,
+  `is_staff` tinyint(1) NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `date_joined` datetime(6) NOT NULL,
+  `email` varchar(254) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `accounts_user`
+--
+
+LOCK TABLES `accounts_user` WRITE;
+/*!40000 ALTER TABLE `accounts_user` DISABLE KEYS */;
+INSERT INTO `accounts_user` VALUES (1,'pbkdf2_sha256$1000000$T2nSYGdlbFWxkWllWZAnJE$HgUG9pGRHH1+Bcri8mYZ6sN1px4MlSZcz+YixsWmxio=',NULL,0,'testuser','','',0,1,'2026-09-29 12:47:02.286350','testuser@example.com'),(2,'pbkdf2_sha256$1000000$ON3dMw9vfhSbovzxeoDzST$YYCRGCdCeILXsHMSsFF8SVQlljbxynMinX8tuUdoy8k=','2026-10-01 08:23:51.375062',1,'aprajit','','',1,1,'2026-09-30 19:30:56.798986','roshan.aprajit@gmail.com'),(3,'pbkdf2_sha256$1000000$8hdlCQqSelJstT2EAzqmzI$JkbRBoFHxUYMGPEcNFuRN+YkAVIoLSBB8pPCeChPfMI=',NULL,0,'frontenduser','','',0,1,'2026-09-30 20:24:41.361018','frontenduser@example.com'),(4,'pbkdf2_sha256$1000000$ljxFh6a9WPRcKmgRzN47F5$i78oqeq7WSWJAJyNvqz2XK2Vey2jWECD8111oLr+fbA=',NULL,0,'frontenduser2','','',0,1,'2026-09-30 20:26:54.551655','frontenduser2@example.com');
+/*!40000 ALTER TABLE `accounts_user` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `accounts_user_groups`
+--
+
+DROP TABLE IF EXISTS `accounts_user_groups`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `accounts_user_groups` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint NOT NULL,
+  `group_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `accounts_user_groups_user_id_group_id_59c0b32f_uniq` (`user_id`,`group_id`),
+  KEY `accounts_user_groups_group_id_bd11a704_fk_auth_group_id` (`group_id`),
+  CONSTRAINT `accounts_user_groups_group_id_bd11a704_fk_auth_group_id` FOREIGN KEY (`group_id`) REFERENCES `auth_group` (`id`),
+  CONSTRAINT `accounts_user_groups_user_id_52b62117_fk_accounts_user_id` FOREIGN KEY (`user_id`) REFERENCES `accounts_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `accounts_user_groups`
+--
+
+LOCK TABLES `accounts_user_groups` WRITE;
+/*!40000 ALTER TABLE `accounts_user_groups` DISABLE KEYS */;
+/*!40000 ALTER TABLE `accounts_user_groups` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `accounts_user_user_permissions`
+--
+
+DROP TABLE IF EXISTS `accounts_user_user_permissions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `accounts_user_user_permissions` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint NOT NULL,
+  `permission_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `accounts_user_user_permi_user_id_permission_id_2ab516c2_uniq` (`user_id`,`permission_id`),
+  KEY `accounts_user_user_p_permission_id_113bb443_fk_auth_perm` (`permission_id`),
+  CONSTRAINT `accounts_user_user_p_permission_id_113bb443_fk_auth_perm` FOREIGN KEY (`permission_id`) REFERENCES `auth_permission` (`id`),
+  CONSTRAINT `accounts_user_user_p_user_id_e4f0a161_fk_accounts_` FOREIGN KEY (`user_id`) REFERENCES `accounts_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `accounts_user_user_permissions`
+--
+
+LOCK TABLES `accounts_user_user_permissions` WRITE;
+/*!40000 ALTER TABLE `accounts_user_user_permissions` DISABLE KEYS */;
+/*!40000 ALTER TABLE `accounts_user_user_permissions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `admin_panel_adminlog`
+--
+
+DROP TABLE IF EXISTS `admin_panel_adminlog`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `admin_panel_adminlog` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `action` varchar(100) NOT NULL,
+  `target` varchar(255) NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `admin_user_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `admin_panel_adminlog_admin_user_id_b2730d72_fk_accounts_user_id` (`admin_user_id`),
+  CONSTRAINT `admin_panel_adminlog_admin_user_id_b2730d72_fk_accounts_user_id` FOREIGN KEY (`admin_user_id`) REFERENCES `accounts_user` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `admin_panel_adminlog`
+--
+
+LOCK TABLES `admin_panel_adminlog` WRITE;
+/*!40000 ALTER TABLE `admin_panel_adminlog` DISABLE KEYS */;
+INSERT INTO `admin_panel_adminlog` VALUES (1,'VIEW_DASHBOARD','Admin Dashboard','2026-10-01 08:29:40.294256',2),(2,'VIEW_DASHBOARD','Admin Dashboard','2026-10-01 08:29:40.306387',2),(3,'EXPORT_TRANSACTIONS','transactions.csv','2026-10-01 08:29:53.904964',2);
+/*!40000 ALTER TABLE `admin_panel_adminlog` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `auth_group`
+--
+
+DROP TABLE IF EXISTS `auth_group`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `auth_group` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(150) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `auth_group`
+--
+
+LOCK TABLES `auth_group` WRITE;
+/*!40000 ALTER TABLE `auth_group` DISABLE KEYS */;
+/*!40000 ALTER TABLE `auth_group` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `auth_group_permissions`
+--
+
+DROP TABLE IF EXISTS `auth_group_permissions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `auth_group_permissions` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `group_id` int NOT NULL,
+  `permission_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `auth_group_permissions_group_id_permission_id_0cd325b0_uniq` (`group_id`,`permission_id`),
+  KEY `auth_group_permissio_permission_id_84c5c92e_fk_auth_perm` (`permission_id`),
+  CONSTRAINT `auth_group_permissio_permission_id_84c5c92e_fk_auth_perm` FOREIGN KEY (`permission_id`) REFERENCES `auth_permission` (`id`),
+  CONSTRAINT `auth_group_permissions_group_id_b120cbf9_fk_auth_group_id` FOREIGN KEY (`group_id`) REFERENCES `auth_group` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `auth_group_permissions`
+--
+
+LOCK TABLES `auth_group_permissions` WRITE;
+/*!40000 ALTER TABLE `auth_group_permissions` DISABLE KEYS */;
+/*!40000 ALTER TABLE `auth_group_permissions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `auth_permission`
+--
+
+DROP TABLE IF EXISTS `auth_permission`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `auth_permission` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `content_type_id` int NOT NULL,
+  `codename` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `auth_permission_content_type_id_codename_01ab375a_uniq` (`content_type_id`,`codename`),
+  CONSTRAINT `auth_permission_content_type_id_2f476e4b_fk_django_co` FOREIGN KEY (`content_type_id`) REFERENCES `django_content_type` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `auth_permission`
+--
+
+LOCK TABLES `auth_permission` WRITE;
+/*!40000 ALTER TABLE `auth_permission` DISABLE KEYS */;
+INSERT INTO `auth_permission` VALUES (1,'Can add log entry',1,'add_logentry'),(2,'Can change log entry',1,'change_logentry'),(3,'Can delete log entry',1,'delete_logentry'),(4,'Can view log entry',1,'view_logentry'),(5,'Can add permission',2,'add_permission'),(6,'Can change permission',2,'change_permission'),(7,'Can delete permission',2,'delete_permission'),(8,'Can view permission',2,'view_permission'),(9,'Can add group',3,'add_group'),(10,'Can change group',3,'change_group'),(11,'Can delete group',3,'delete_group'),(12,'Can view group',3,'view_group'),(13,'Can add content type',4,'add_contenttype'),(14,'Can change content type',4,'change_contenttype'),(15,'Can delete content type',4,'delete_contenttype'),(16,'Can view content type',4,'view_contenttype'),(17,'Can add session',5,'add_session'),(18,'Can change session',5,'change_session'),(19,'Can delete session',5,'delete_session'),(20,'Can view session',5,'view_session'),(21,'Can add user',6,'add_user'),(22,'Can change user',6,'change_user'),(23,'Can delete user',6,'delete_user'),(24,'Can view user',6,'view_user'),(25,'Can add Blacklisted Token',7,'add_blacklistedtoken'),(26,'Can change Blacklisted Token',7,'change_blacklistedtoken'),(27,'Can delete Blacklisted Token',7,'delete_blacklistedtoken'),(28,'Can view Blacklisted Token',7,'view_blacklistedtoken'),(29,'Can add Outstanding Token',8,'add_outstandingtoken'),(30,'Can change Outstanding Token',8,'change_outstandingtoken'),(31,'Can delete Outstanding Token',8,'delete_outstandingtoken'),(32,'Can view Outstanding Token',8,'view_outstandingtoken'),(33,'Can add card',9,'add_card'),(34,'Can change card',9,'change_card'),(35,'Can delete card',9,'delete_card'),(36,'Can view card',9,'view_card'),(37,'Can add transaction',10,'add_transaction'),(38,'Can change transaction',10,'change_transaction'),(39,'Can delete transaction',10,'delete_transaction'),(40,'Can view transaction',10,'view_transaction'),(41,'Can add admin log',11,'add_adminlog'),(42,'Can change admin log',11,'change_adminlog'),(43,'Can delete admin log',11,'delete_adminlog'),(44,'Can view admin log',11,'view_adminlog');
+/*!40000 ALTER TABLE `auth_permission` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cards_card`
+--
+
+DROP TABLE IF EXISTS `cards_card`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cards_card` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `card_type` varchar(10) NOT NULL,
+  `card_holder_name` varchar(100) NOT NULL,
+  `masked_card_number` varchar(19) NOT NULL,
+  `last_four_digits` varchar(4) NOT NULL,
+  `expiry_month` smallint unsigned NOT NULL,
+  `expiry_year` smallint unsigned NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `user_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `cards_card_user_id_9c174339_fk_accounts_user_id` (`user_id`),
+  CONSTRAINT `cards_card_user_id_9c174339_fk_accounts_user_id` FOREIGN KEY (`user_id`) REFERENCES `accounts_user` (`id`),
+  CONSTRAINT `cards_card_chk_1` CHECK ((`expiry_month` >= 0)),
+  CONSTRAINT `cards_card_chk_2` CHECK ((`expiry_year` >= 0))
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cards_card`
+--
+
+LOCK TABLES `cards_card` WRITE;
+/*!40000 ALTER TABLE `cards_card` DISABLE KEYS */;
+INSERT INTO `cards_card` VALUES (7,'CREDIT','Frontend Test User','************1111','1111',12,2030,'2026-09-30 21:05:13.827966',1);
+/*!40000 ALTER TABLE `cards_card` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `django_admin_log`
+--
+
+DROP TABLE IF EXISTS `django_admin_log`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `django_admin_log` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `action_time` datetime(6) NOT NULL,
+  `object_id` longtext,
+  `object_repr` varchar(200) NOT NULL,
+  `action_flag` smallint unsigned NOT NULL,
+  `change_message` longtext NOT NULL,
+  `content_type_id` int DEFAULT NULL,
+  `user_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `django_admin_log_content_type_id_c4bce8eb_fk_django_co` (`content_type_id`),
+  KEY `django_admin_log_user_id_c564eba6_fk_accounts_user_id` (`user_id`),
+  CONSTRAINT `django_admin_log_content_type_id_c4bce8eb_fk_django_co` FOREIGN KEY (`content_type_id`) REFERENCES `django_content_type` (`id`),
+  CONSTRAINT `django_admin_log_user_id_c564eba6_fk_accounts_user_id` FOREIGN KEY (`user_id`) REFERENCES `accounts_user` (`id`),
+  CONSTRAINT `django_admin_log_chk_1` CHECK ((`action_flag` >= 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `django_admin_log`
+--
+
+LOCK TABLES `django_admin_log` WRITE;
+/*!40000 ALTER TABLE `django_admin_log` DISABLE KEYS */;
+/*!40000 ALTER TABLE `django_admin_log` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `django_content_type`
+--
+
+DROP TABLE IF EXISTS `django_content_type`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `django_content_type` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `app_label` varchar(100) NOT NULL,
+  `model` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `django_content_type_app_label_model_76bd3d3b_uniq` (`app_label`,`model`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `django_content_type`
+--
+
+LOCK TABLES `django_content_type` WRITE;
+/*!40000 ALTER TABLE `django_content_type` DISABLE KEYS */;
+INSERT INTO `django_content_type` VALUES (6,'accounts','user'),(1,'admin','logentry'),(11,'admin_panel','adminlog'),(3,'auth','group'),(2,'auth','permission'),(9,'cards','card'),(4,'contenttypes','contenttype'),(5,'sessions','session'),(7,'token_blacklist','blacklistedtoken'),(8,'token_blacklist','outstandingtoken'),(10,'transactions','transaction');
+/*!40000 ALTER TABLE `django_content_type` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `django_migrations`
+--
+
+DROP TABLE IF EXISTS `django_migrations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `django_migrations` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `app` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `applied` datetime(6) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `django_migrations`
+--
+
+LOCK TABLES `django_migrations` WRITE;
+/*!40000 ALTER TABLE `django_migrations` DISABLE KEYS */;
+INSERT INTO `django_migrations` VALUES (1,'contenttypes','0001_initial','2026-09-29 11:14:06.063740'),(2,'contenttypes','0002_remove_content_type_name','2026-09-29 11:14:06.144770'),(3,'auth','0001_initial','2026-09-29 11:14:06.408274'),(4,'auth','0002_alter_permission_name_max_length','2026-09-29 11:14:06.463642'),(5,'auth','0003_alter_user_email_max_length','2026-09-29 11:14:06.467653'),(6,'auth','0004_alter_user_username_opts','2026-09-29 11:14:06.473660'),(7,'auth','0005_alter_user_last_login_null','2026-09-29 11:14:06.478298'),(8,'auth','0006_require_contenttypes_0002','2026-09-29 11:14:06.480457'),(9,'auth','0007_alter_validators_add_error_messages','2026-09-29 11:14:06.485529'),(10,'auth','0008_alter_user_username_max_length','2026-09-29 11:14:06.492572'),(11,'auth','0009_alter_user_last_name_max_length','2026-09-29 11:14:06.497595'),(12,'auth','0010_alter_group_name_max_length','2026-09-29 11:14:06.515693'),(13,'auth','0011_update_proxy_permissions','2026-09-29 11:14:06.524716'),(14,'auth','0012_alter_user_first_name_max_length','2026-09-29 11:14:06.530873'),(15,'accounts','0001_initial','2026-09-29 11:14:06.786771'),(16,'admin','0001_initial','2026-09-29 11:14:06.886924'),(17,'admin','0002_logentry_remove_auto_add','2026-09-29 11:14:06.891825'),(18,'admin','0003_logentry_add_action_flag_choices','2026-09-29 11:14:06.897330'),(19,'sessions','0001_initial','2026-09-29 11:14:06.920684'),(20,'token_blacklist','0001_initial','2026-09-29 19:28:14.399001'),(21,'token_blacklist','0002_outstandingtoken_jti_hex','2026-09-29 19:28:14.474493'),(22,'token_blacklist','0003_auto_20171017_2007','2026-09-29 19:28:14.489122'),(23,'token_blacklist','0004_auto_20171017_2013','2026-09-29 19:28:14.551892'),(24,'token_blacklist','0005_remove_outstandingtoken_jti','2026-09-29 19:28:14.612068'),(25,'token_blacklist','0006_auto_20171017_2113','2026-09-29 19:28:14.630917'),(26,'token_blacklist','0007_auto_20171017_2214','2026-09-29 19:28:14.785056'),(27,'token_blacklist','0008_migrate_to_bigautofield','2026-09-29 19:28:15.011897'),(28,'token_blacklist','0010_fix_migrate_to_bigautofield','2026-09-29 19:28:15.020148'),(29,'token_blacklist','0011_linearizes_history','2026-09-29 19:28:15.021144'),(30,'token_blacklist','0012_alter_outstandingtoken_user','2026-09-29 19:28:15.029859'),(31,'token_blacklist','0013_alter_blacklistedtoken_options_and_more','2026-09-29 19:28:15.037377'),(32,'cards','0001_initial','2026-09-30 07:10:59.931356'),(33,'transactions','0001_initial','2026-09-30 18:11:41.655064'),(34,'transactions','0002_alter_transaction_card_id_and_more','2026-09-30 18:30:59.103227'),(35,'admin_panel','0001_initial','2026-10-01 08:21:12.809415');
+/*!40000 ALTER TABLE `django_migrations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `django_session`
+--
+
+DROP TABLE IF EXISTS `django_session`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `django_session` (
+  `session_key` varchar(40) NOT NULL,
+  `session_data` longtext NOT NULL,
+  `expire_date` datetime(6) NOT NULL,
+  PRIMARY KEY (`session_key`),
+  KEY `django_session_expire_date_a5c62663` (`expire_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `django_session`
+--
+
+LOCK TABLES `django_session` WRITE;
+/*!40000 ALTER TABLE `django_session` DISABLE KEYS */;
+INSERT INTO `django_session` VALUES ('16q2m0vxjtu3d6qkdnmfdfan6ljhcqyb','.eJxVjEEOwiAQRe_C2pBCgBGX7j0DmRkYqRqalHbVeHdt0oVu_3vvbyrhutS09jKnMauLsur0uxHys7Qd5Ae2-6R5ass8kt4VfdCub1Mur-vh_h1U7PVbQwCKLntAMfFsxXtPENDRYFzwzEYsFQtxMAgRhdiykIAlcc6Bz-r9AdlmOA0:1xCC51:1qjt_2ST17rlYTZzC-hf6_jMgP8skbkn6yoMw0oe_dg','2026-10-15 08:23:51.375062');
+/*!40000 ALTER TABLE `django_session` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `payments`
+--
+
+DROP TABLE IF EXISTS `payments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `payments` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `card_id` int NOT NULL,
+  `amount` float NOT NULL,
+  `currency` varchar(3) NOT NULL,
+  `status` varchar(20) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT (now()),
+  `updated_at` datetime NOT NULL DEFAULT (now()),
+  PRIMARY KEY (`id`),
+  KEY `ix_payments_id` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `payments`
+--
+
+LOCK TABLES `payments` WRITE;
+/*!40000 ALTER TABLE `payments` DISABLE KEYS */;
+INSERT INTO `payments` VALUES (1,1,4,500,'INR','SUCCESS','2026-09-30 23:21:13','2026-09-30 23:31:58'),(2,1,4,750,'INR','FAILED','2026-09-30 23:34:13','2026-09-30 23:34:32'),(3,1,4,500,'INR','FAILED','2026-10-01 00:17:18','2026-10-01 00:21:29'),(4,1,4,750,'INR','FAILED','2026-10-01 00:34:33','2026-10-01 00:34:57'),(5,1,4,200,'INR','FAILED','2026-10-01 00:35:18','2026-10-01 00:35:28'),(6,1,4,1000,'INR','SUCCESS','2026-10-01 00:36:21','2026-10-01 00:36:30'),(7,1,7,500,'INR','SUCCESS','2026-10-01 02:51:25','2026-10-01 02:52:08'),(8,1,7,500,'INR','PENDING','2026-10-01 12:10:09','2026-10-01 12:10:09'),(9,1,7,500,'INR','SUCCESS','2026-10-01 12:10:09','2026-10-01 12:10:09'),(10,1,7,500,'INR','PENDING','2026-10-01 12:12:20','2026-10-01 12:12:20'),(11,1,7,500,'INR','FAILED','2026-10-01 12:12:20','2026-10-01 12:12:20');
+/*!40000 ALTER TABLE `payments` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `token_blacklist_blacklistedtoken`
+--
+
+DROP TABLE IF EXISTS `token_blacklist_blacklistedtoken`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `token_blacklist_blacklistedtoken` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `blacklisted_at` datetime(6) NOT NULL,
+  `token_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `token_id` (`token_id`),
+  CONSTRAINT `token_blacklist_blacklistedtoken_token_id_3cc7fe56_fk` FOREIGN KEY (`token_id`) REFERENCES `token_blacklist_outstandingtoken` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `token_blacklist_blacklistedtoken`
+--
+
+LOCK TABLES `token_blacklist_blacklistedtoken` WRITE;
+/*!40000 ALTER TABLE `token_blacklist_blacklistedtoken` DISABLE KEYS */;
+INSERT INTO `token_blacklist_blacklistedtoken` VALUES (1,'2026-09-29 19:38:29.028229',1),(2,'2026-09-30 21:26:29.683516',28);
+/*!40000 ALTER TABLE `token_blacklist_blacklistedtoken` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `token_blacklist_outstandingtoken`
+--
+
+DROP TABLE IF EXISTS `token_blacklist_outstandingtoken`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `token_blacklist_outstandingtoken` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `token` longtext NOT NULL,
+  `created_at` datetime(6) DEFAULT NULL,
+  `expires_at` datetime(6) NOT NULL,
+  `user_id` bigint DEFAULT NULL,
+  `jti` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `token_blacklist_outstandingtoken_jti_hex_d9bdf6f7_uniq` (`jti`),
+  KEY `token_blacklist_outs_user_id_83bc629a_fk_accounts_` (`user_id`),
+  CONSTRAINT `token_blacklist_outs_user_id_83bc629a_fk_accounts_` FOREIGN KEY (`user_id`) REFERENCES `accounts_user` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `token_blacklist_outstandingtoken`
+--
+
+LOCK TABLES `token_blacklist_outstandingtoken` WRITE;
+/*!40000 ALTER TABLE `token_blacklist_outstandingtoken` DISABLE KEYS */;
+INSERT INTO `token_blacklist_outstandingtoken` VALUES (1,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDc5NzAyMSwiaWF0IjoxNzkwNzEwNjIxLCJqdGkiOiI1ZmU0NjQyMWFlNGI0MTk3YjRjNzU4ODdhMmVjZWVkYiIsInVzZXJfaWQiOiIxIn0.EyBIq7qb0SKQgkEqqqztZSOdBXedD9JBFZLmt-kvs0w','2026-09-29 19:37:01.990740','2026-09-30 19:37:01.000000',1,'5fe46421ae4b4197b4c75887a2eceedb'),(2,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg0NTQ3MSwiaWF0IjoxNzkwNzU5MDcxLCJqdGkiOiJmZGZiNzU1MmVlOGQ0OTRkYmEzNzIyMWZkNDA3ODVjMCIsInVzZXJfaWQiOiIxIn0.CBfz_pO_9_GeAa4gs-8lepj9-BVFOQzWnwrOXh0PvXA','2026-09-30 09:04:31.553965','2026-10-01 09:04:31.000000',1,'fdfb7552ee8d494dba37221fd40785c0'),(3,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg0NTk2OCwiaWF0IjoxNzkwNzU5NTY4LCJqdGkiOiI4YjUzMTc3ZDI1ODg0OWMxOTM4ZDFkNzlhNjZlMjNmMiIsInVzZXJfaWQiOiIxIn0.K98tE5568SJdcJCjHjpUC2zr49_nEUNbK_DKnxiNZkE','2026-09-30 09:12:48.527128','2026-10-01 09:12:48.000000',1,'8b53177d258849c1938d1d79a66e23f2'),(4,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg0NjQ1MywiaWF0IjoxNzkwNzYwMDUzLCJqdGkiOiJkNTAzMWRkNmIxMDA0MmQyYjY3N2NhYmViNmU2MDhiNiIsInVzZXJfaWQiOiIxIn0.mEvc4lHM5bb0rhAL0DlAnzrEhrPT1PxwcqSkft-Ph2U','2026-09-30 09:20:53.036845','2026-10-01 09:20:53.000000',1,'d5031dd6b10042d2b677cabeb6e608b6'),(5,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg0Njg2NSwiaWF0IjoxNzkwNzYwNDY1LCJqdGkiOiIwZWUyOGUzZGE5MjE0MWY4OGMwODE1MzEzMmYwYjNiOSIsInVzZXJfaWQiOiIxIn0.5L6zH3Y90qX0R9rzvMRp-SNva-Xl6GsE69rVj83ZSpI','2026-09-30 09:27:45.750946','2026-10-01 09:27:45.000000',1,'0ee28e3da92141f88c08153132f0b3b9'),(6,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg0NzUxNywiaWF0IjoxNzkwNzYxMTE3LCJqdGkiOiJlNzc1MmNlMzMzNjk0NTYwYjE3ODFlZTUyMmQ4ZWViOCIsInVzZXJfaWQiOiIxIn0.c4tRJA7xqq368wQ8aNT7iJ7WGQsYkHYW3NQWTn1ssyw','2026-09-30 09:38:37.603364','2026-10-01 09:38:37.000000',1,'e7752ce333694560b1781ee522d8eeb8'),(7,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg0OTE1MywiaWF0IjoxNzkwNzYyNzUzLCJqdGkiOiJhNjU2ODQ2OWE2Yjk0NmI0YTlhMjAyYTkxODI2YWY2ZSIsInVzZXJfaWQiOiIxIn0.5NMhfFq8a3v5jXc9Nl6GHz2U5TqLofIquFMFvG3XBI8','2026-09-30 10:05:53.964061','2026-10-01 10:05:53.000000',1,'a6568469a6b946b4a9a202a91826af6e'),(8,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg0OTUyNCwiaWF0IjoxNzkwNzYzMTI0LCJqdGkiOiI0OTI3ZTcyYjE3YjU0NTI2ODA2MmZmMGI4NWU5NTYwZiIsInVzZXJfaWQiOiIxIn0.0n56gJGkCPgl43cYl8wgQXmDCcuTj4VY0KOClC6y3cY','2026-09-30 10:12:04.036250','2026-10-01 10:12:04.000000',1,'4927e72b17b545268062ff0b85e9560f'),(9,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg1MjY1NCwiaWF0IjoxNzkwNzY2MjU0LCJqdGkiOiI0MTViODI2NTczNzI0NDNkOTA0YTVkNDg5NGNmMjNmOSIsInVzZXJfaWQiOiIxIn0.4h09VksGifz6KJ5PNRXA0Apqp2w5A0SNkuJlu6PH7Xk','2026-09-30 11:04:14.009065','2026-10-01 11:04:14.000000',1,'415b82657372443d904a5d4894cf23f9'),(10,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg3OTI2MiwiaWF0IjoxNzkwNzkyODYyLCJqdGkiOiI1OTkxOTViOWIzZDI0YTQxOTMxNzA0ODdiZGE1ZTVlNyIsInVzZXJfaWQiOiIxIn0.vi8vTRzKTlVYoDpx1ZBCEn46wdvBPaXvO0FqD09WrUw','2026-09-30 18:27:42.324277','2026-10-01 18:27:42.000000',1,'599195b9b3d24a4193170487bda5e5e7'),(11,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg3OTY2NywiaWF0IjoxNzkwNzkzMjY3LCJqdGkiOiJlZTQ3YmZmZjFmNTg0OWM5YjZhODI2OTIwYWVjMjk4NSIsInVzZXJfaWQiOiIxIn0.Ly-p5ezaiXMsIECiA4uMKc47V3A00O6zmpwJuFt3IGk','2026-09-30 18:34:27.102104','2026-10-01 18:34:27.000000',1,'ee47bfff1f5849c9b6a826920aec2985'),(12,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4MTA0NSwiaWF0IjoxNzkwNzk0NjQ1LCJqdGkiOiJmNjMyNjZkMzQ2YzM0MzA1ODMyYTM2NjE1N2E2ZWFkMyIsInVzZXJfaWQiOiIxIn0.x0fpsHXxtlwaxqg7rP7eryFMl0xnvFCxYXNwD9RlUE8','2026-09-30 18:57:25.971341','2026-10-01 18:57:25.000000',1,'f63266d346c34305832a366157a6ead3'),(13,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4MTcxOSwiaWF0IjoxNzkwNzk1MzE5LCJqdGkiOiJkNmQ0YmM2NjcyOTE0ZjIxYmRjM2U5YzkzZGRlMTU5NiIsInVzZXJfaWQiOiIxIn0.GPwhyhzIcHQyidtWOoGzDpCsdSBcohJHEA-Pl9XCunU','2026-09-30 19:08:39.193666','2026-10-01 19:08:39.000000',1,'d6d4bc6672914f21bdc3e9c93dde1596'),(14,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4MjAzMywiaWF0IjoxNzkwNzk1NjMzLCJqdGkiOiI1ZGEzNzMwYjA1YjU0NTJmYjFiNDQ4YTlmZmFmNjg5ZCIsInVzZXJfaWQiOiIxIn0.3N__YnV551JC9VC97cqy1kXb7yOlmCUPXwFShOJHEPI','2026-09-30 19:13:53.454586','2026-10-01 19:13:53.000000',1,'5da3730b05b5452fb1b448a9ffaf689d'),(15,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4MzM0NiwiaWF0IjoxNzkwNzk2OTQ2LCJqdGkiOiJmZTQ5OWViNWExNTY0OGMwYmJhMjQwNjBhOTYyNDQxNSIsInVzZXJfaWQiOiIxIn0.YMTlD1KbN6fbfgymJl6zKkgtwOiCDAlIg2lzyya1HZo','2026-09-30 19:35:46.453368','2026-10-01 19:35:46.000000',1,'fe499eb5a15648c0bba24060a9624415'),(16,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4MzM1OSwiaWF0IjoxNzkwNzk2OTU5LCJqdGkiOiIwZTFlMGM4ODg1OWM0ZDkxOTdlOGZhODJhZmE1OTMyOCIsInVzZXJfaWQiOiIxIn0.oMxZ-GhhEUh9BoMo0gVpE6eEP7wQUuWSQWuIiOK0qdA','2026-09-30 19:35:59.900524','2026-10-01 19:35:59.000000',1,'0e1e0c88859c4d9197e8fa82afa59328'),(17,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4MzQ5OCwiaWF0IjoxNzkwNzk3MDk4LCJqdGkiOiIzOGVjMDIyNTJlYmU0YzQxYjQ0OTQzNzc3MjFiM2U5MSIsInVzZXJfaWQiOiIyIn0.bUIeCswRxCd3jy8mPNclRw8UKFGVIdQB2PjypqJS74U','2026-09-30 19:38:18.793386','2026-10-01 19:38:18.000000',2,'38ec02252ebe4c41b4494377721b3e91'),(18,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4Mzg3OSwiaWF0IjoxNzkwNzk3NDc5LCJqdGkiOiI1YTVjZDU0M2ZmMWU0Njg0OTVlMzE0YjMwMmUzNDdiOCIsInVzZXJfaWQiOiIyIn0.pmCPVD5ovUQ8vFbN6cPVVw9uj5GjyVSUflehDd-AM7o','2026-09-30 19:44:39.898662','2026-10-01 19:44:39.000000',2,'5a5cd543ff1e468495e314b302e347b8'),(19,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4NjUzMiwiaWF0IjoxNzkwODAwMTMyLCJqdGkiOiIyNDFiNWU0NzY1ODQ0ZTZjOGI0Nzc5NGFlZjUyNjk1YSIsInVzZXJfaWQiOiI0In0.bLy_cQEXiIWL2eXB1Z85ORBnSHhhk8Dh3B5tW2m64rc','2026-09-30 20:28:52.732956','2026-10-01 20:28:52.000000',4,'241b5e4765844e6c8b47794aef52695a'),(20,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4NjY0OCwiaWF0IjoxNzkwODAwMjQ4LCJqdGkiOiI0NzE0N2UxMWY0Njg0OGMzOGI3MGU0OWM4NmU4NjcxNiIsInVzZXJfaWQiOiI0In0.PWR6Yqz9Ge7lSFRRnjsBc2GyQfZs5kLRVSk2PTAWFGQ','2026-09-30 20:30:48.385635','2026-10-01 20:30:48.000000',4,'47147e11f46848c38b70e49c86e86716'),(21,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4NzMyMiwiaWF0IjoxNzkwODAwOTIyLCJqdGkiOiIyNzM4N2NjOWVkZWM0MDViOWM3MjMyNjU0MDU2MTM1NSIsInVzZXJfaWQiOiIxIn0.6OBrbHLlC5bHZMjvMZNSj96s6St05pzUSrIAx3I3iE0','2026-09-30 20:42:02.943538','2026-10-01 20:42:02.000000',1,'27387cc9edec405b9c72326540561355'),(22,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4NzUyMSwiaWF0IjoxNzkwODAxMTIxLCJqdGkiOiI4MmIyYmNmMThmZjE0MWNjYTJjZDRkNTkyMGM5ODVjMiIsInVzZXJfaWQiOiIxIn0.9lW1bsOnwjfoygeXUmYmvO-Qj0adVOAun544rhdNRRI','2026-09-30 20:45:21.718064','2026-10-01 20:45:21.000000',1,'82b2bcf18ff141cca2cd4d5920c985c2'),(23,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4NzgyMywiaWF0IjoxNzkwODAxNDIzLCJqdGkiOiI3OGNmMmUzMGQ4MDQ0ZGY0YmEzMmZmYWE1ZTJiNDQ5MiIsInVzZXJfaWQiOiIxIn0.FEoU7DByRZos9uTB02qFZ2onqoasz1w3SaE5kA4FlPw','2026-09-30 20:50:23.090826','2026-10-01 20:50:23.000000',1,'78cf2e30d8044df4ba32ffaa5e2b4492'),(24,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4Nzk1NiwiaWF0IjoxNzkwODAxNTU2LCJqdGkiOiIxMDk4ZWYwZTVhNWY0MzY5OWQzNmUwZDViYzY5ZmVlYSIsInVzZXJfaWQiOiIxIn0.rbwMVXPtj1YRp-ioyJ-fcA9HSbC97V3DYCcX7BeH6HY','2026-09-30 20:52:36.660170','2026-10-01 20:52:36.000000',1,'1098ef0e5a5f43699d36e0d5bc69feea'),(25,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4ODQ5MCwiaWF0IjoxNzkwODAyMDkwLCJqdGkiOiIyY2ViMWU1NzQzZmE0ZTc0OGZiYzQ3OTk2NTgxOTEwZSIsInVzZXJfaWQiOiIxIn0.9NKbr3E92apIg3FQ57YqHFqc3aJy_dEAMcc1HyUUMto','2026-09-30 21:01:30.341770','2026-10-01 21:01:30.000000',1,'2ceb1e5743fa4e748fbc47996581910e'),(26,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4ODg5NCwiaWF0IjoxNzkwODAyNDk0LCJqdGkiOiI0NGJmMGU4MWYzNGI0NDAxOTM5MDRmOGRjMGRmMGNmYiIsInVzZXJfaWQiOiIxIn0.m9k8cTVpt7msc8zd7J2XahxwflaIbrWsyVWl0oHCRFw','2026-09-30 21:08:14.778121','2026-10-01 21:08:14.000000',1,'44bf0e81f34b440193904f8dc0df0cfb'),(27,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4OTMyMiwiaWF0IjoxNzkwODAyOTIyLCJqdGkiOiJiNmJjNzc3MmQ0Mzc0NjUyYWM2YzkyYTdiZGQwY2IyOSIsInVzZXJfaWQiOiIxIn0.PNmrs9sfJ88hxJkeQDSHSfXNxYloi_wj9_Q0oj37dpA','2026-09-30 21:15:22.823128','2026-10-01 21:15:22.000000',1,'b6bc7772d4374652ac6c92a7bdd0cb29'),(28,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDg4OTc2NywiaWF0IjoxNzkwODAzMzY3LCJqdGkiOiJmZGNjYzBmNmZkZTc0ZGY0ODE3YzVmYjFlMWIzMDk0YyIsInVzZXJfaWQiOiIxIn0.mzi8QLaM-lRbdX6tiM9fR06hXG0Wh3jHtwaXGjRukoM','2026-09-30 21:22:47.198824','2026-10-01 21:22:47.000000',1,'fdccc0f6fde74df4817c5fb1e1b3094c'),(29,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDkxNzM2OCwiaWF0IjoxNzkwODMwOTY4LCJqdGkiOiI1MTBkZTJmZmQ2NzY0ZjAxYWUyZmIxM2RmYWFkNzEzNCIsInVzZXJfaWQiOiIxIn0.DqaBiGnM4iD3f9oNzuE6dlvTQDCa7r21M5PXEoTlvwc','2026-10-01 05:02:48.591305','2026-10-02 05:02:48.000000',1,'510de2ffd6764f01ae2fb13dfaad7134'),(30,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDkxNzg1MSwiaWF0IjoxNzkwODMxNDUxLCJqdGkiOiJlYjM0YjVmYWJlZGM0ZDJiYTFjZDQ4MzdkYjc1NWU3ZSIsInVzZXJfaWQiOiIxIn0.7O_T3XnWxdNno1zGDMhmpP7KfL7Z8JvmTBIeqoLZSW8','2026-10-01 05:10:51.129603','2026-10-02 05:10:51.000000',1,'eb34b5fabedc4d2ba1cd4837db755e7e'),(31,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDkxODI3MSwiaWF0IjoxNzkwODMxODcxLCJqdGkiOiI2MmRkNGVmYWVhNWY0MDY2ODM3MjlmMWQyNjM3ZDY1YyIsInVzZXJfaWQiOiIyIn0.jw3qGnFt7gaHEe4hyNhZCU5xi_owYisMd_GsfGle4f8','2026-10-01 05:17:51.930397','2026-10-02 05:17:51.000000',2,'62dd4efaea5f406683729f1d2637d65c'),(32,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDkxODUzNiwiaWF0IjoxNzkwODMyMTM2LCJqdGkiOiJiZGNjZTcwYmIzY2Y0ZDE5YjBlNzk2NGI0ZWVlZDc2NiIsInVzZXJfaWQiOiIyIn0.JKYocctNo2CLf7l9E0DWZdNMERXWbLRF6vvDOu3qjvo','2026-10-01 05:22:16.763253','2026-10-02 05:22:16.000000',2,'bdcce70bb3cf4d19b0e7964b4eeed766'),(33,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDkxODU1NywiaWF0IjoxNzkwODMyMTU3LCJqdGkiOiIxYWYzOWVlOWFhOWY0NzkyOGI5NDI3ZDM0MjRiZWM3NSIsInVzZXJfaWQiOiIyIn0.SmhWk8BiZddLq6RgzLC8vZ5V-qAbBHec2iG2amYtiUw','2026-10-01 05:22:37.235153','2026-10-02 05:22:37.000000',2,'1af39ee9aa9f47928b9427d3424bec75'),(34,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDkxODg1OCwiaWF0IjoxNzkwODMyNDU4LCJqdGkiOiJlZjA4MmJhOTU3OTI0MjRmYTdlOGQ5NmZhN2Q2ZTlmNiIsInVzZXJfaWQiOiIyIn0.25DEqu2fYrCO4Ba6anSSXIu4N3hyyW0yRrihIyDKZ6c','2026-10-01 05:27:38.003801','2026-10-02 05:27:38.000000',2,'ef082ba95792424fa7e8d96fa7d6e9f6'),(35,'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MDkyOTc3OSwiaWF0IjoxNzkwODQzMzc5LCJqdGkiOiIxYThjZGNlNDZhNjU0MzlmYTdiNWQ2NzcwZDNkY2Q5OCIsInVzZXJfaWQiOiIyIn0.Wuj-11KjnGkrUMdwLZRS_ThcS_q9b0R65twq8EdUTKY','2026-10-01 08:29:39.026995','2026-10-02 08:29:39.000000',2,'1a8cdce46a65439fa7b5d6770d3dcd98');
+/*!40000 ALTER TABLE `token_blacklist_outstandingtoken` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `transactions_transaction`
+--
+
+DROP TABLE IF EXISTS `transactions_transaction`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `transactions_transaction` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `payment_id` int NOT NULL,
+  `card_id` int NOT NULL,
+  `amount` decimal(12,2) NOT NULL,
+  `currency` varchar(3) NOT NULL,
+  `status` varchar(20) NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `user_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `transactions_transaction_user_id_b9ecc248_fk_accounts_user_id` (`user_id`),
+  CONSTRAINT `transactions_transaction_user_id_b9ecc248_fk_accounts_user_id` FOREIGN KEY (`user_id`) REFERENCES `accounts_user` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `transactions_transaction`
+--
+
+LOCK TABLES `transactions_transaction` WRITE;
+/*!40000 ALTER TABLE `transactions_transaction` DISABLE KEYS */;
+INSERT INTO `transactions_transaction` VALUES (1,3,4,500.00,'INR','FAILED','2026-09-30 18:51:29.371453',1),(2,4,4,750.00,'INR','FAILED','2026-09-30 19:04:57.174838',1),(3,5,4,200.00,'INR','FAILED','2026-09-30 19:05:28.565915',1),(4,6,4,1000.00,'INR','SUCCESS','2026-09-30 19:06:30.124480',1),(5,7,7,500.00,'INR','SUCCESS','2026-09-30 21:22:08.174457',1),(6,9,7,500.00,'INR','SUCCESS','2026-10-01 06:40:09.581016',1),(7,11,7,500.00,'INR','FAILED','2026-10-01 06:42:20.771998',1);
+/*!40000 ALTER TABLE `transactions_transaction` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-10-01 17:10:14
